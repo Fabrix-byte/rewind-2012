@@ -1,0 +1,4486 @@
+
+/* REWIND '12 — THE ULTIMATE THROWBACK */
+
+/* COLORES OFICIALES */
+
+:root {
+    --rojo: #E31837;
+    --azul: #1649FF;
+    --oscuro: #08152F;
+    --plata: #C5CBD5;
+    --blanco: #FFFFFF;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--blanco);
+    background: var(--oscuro);
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+#bienvenida {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            #1649ff70,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            #e3183770,
+            transparent 45%
+        ),
+        #08152F;
+}
+
+/* BANDERA DE CARRERAS */
+
+#bienvenida::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+
+    background: repeating-conic-gradient(
+        #ffffff 0% 25%,
+        #111111 0% 50%
+    ) 0 0 / 28px 28px;
+}
+
+/* TEXTOS PRINCIPALES */
+
+.edicion {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--plata);
+    margin-bottom: 20px;
+}
+
+#bienvenida h1 {
+    font-size: clamp(45px, 10vw, 100px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -3px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #9da9bf,
+        #ffffff,
+        #758399
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 5px 10px #0008);
+}
+
+#bienvenida h2 {
+    font-size: clamp(10px, 2.5vw, 18px);
+    letter-spacing: 4px;
+    margin-top: 8px;
+    margin-bottom: 45px;
+}
+
+/* SOBRE ROJO */
+
+.sobre {
+    position: relative;
+    width: min(400px, 88vw);
+    aspect-ratio: 1.65;
+    background: linear-gradient(
+        135deg,
+        #ff4055,
+        #a50020
+    );
+
+    border-radius: 10px;
+    box-shadow: 0 20px 50px #0009;
+    perspective: 1000px;
+}
+
+/* PLIEGUES DEL SOBRE */
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #f62a48,
+        #b50827
+    );
+
+    clip-path: polygon(
+        0 100%,
+        50% 35%,
+        100% 100%
+    );
+
+    border-radius: 10px;
+}
+
+/* SOLAPA AZUL */
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+
+    background: linear-gradient(
+        180deg,
+        #3465ff,
+        #09278b
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+/* LLANTA PROVISIONAL */
+
+.llanta {
+    position: absolute;
+    z-index: 5;
+    top: 60%;
+    left: 50%;
+
+    width: 110px;
+    height: 110px;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    border: 8px solid #171717;
+
+    background: radial-gradient(
+        circle,
+        #e31837 0% 40%,
+        #b7b7b7 41% 45%,
+        #252525 46% 100%
+    );
+
+    color: white;
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px #0009,
+        inset 0 0 10px #000;
+
+    transition: transform 0.5s ease;
+}
+
+.llanta span {
+    display: block;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.llanta strong {
+    display: block;
+    font-size: 43px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.llanta:hover {
+    transform: translate(-50%, -50%)
+               rotate(15deg)
+               scale(1.08);
+}
+
+/* INSTRUCCIONES */
+
+.instruccion {
+    margin-top: 40px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: parpadeo 2s infinite;
+}
+
+.anios {
+    margin-top: 18px;
+    color: var(--plata);
+    font-size: 13px;
+    letter-spacing: 5px;
+}
+
+@keyframes parpadeo {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* INTERIOR DE LA INVITACIÓN */
+
+#invitacion {
+    min-height: 100vh;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#invitacion h1 {
+    font-size: 40px;
+    color: var(--plata);
+    margin-bottom: 25px;
+}
+
+#invitacion p {
+    margin-bottom: 15px;
+}
+
+/* MEJORAS VISUALES — ESTILO CARS */
+
+:root {
+    --rojo: #F00018;
+    --azul: #009FE8;
+    --amarillo: #FFCE00;
+}
+
+/* FONDO MÁS VIBRANTE */
+
+#bienvenida {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 5% 30%,
+            #008CFF,
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 95% 70%,
+            #FF001C,
+            transparent 55%
+        ),
+        #08152F;
+
+    padding-top: 65px;
+    padding-bottom: 35px;
+}
+
+/* SOBRE ROJO MCQUEEN */
+
+.sobre {
+    background: linear-gradient(
+        135deg,
+        #FF3040,
+        #F00018,
+        #B80010
+    );
+
+    box-shadow:
+        0 20px 50px #0008,
+        0 0 25px #FF001C50;
+}
+
+.sobre::before {
+    background: linear-gradient(
+        135deg,
+        #FF2035,
+        #D00016
+    );
+}
+
+/* SOLAPA AZUL DINOCO */
+
+.solapa {
+    background: linear-gradient(
+        180deg,
+        #38C5FF,
+        #009FE8,
+        #0065C7
+    );
+}
+
+/* NUEVA LLANTA */
+
+.llanta {
+    width: 135px;
+    height: 135px;
+
+    top: 65%;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: 9px solid #141414;
+
+    background: radial-gradient(
+        circle,
+        #E60018 0% 46%,
+        #A7A7A7 47% 49%,
+        #242424 50% 100%
+    );
+
+    box-shadow:
+        0 8px 18px #0009,
+        inset 0 0 10px #000;
+}
+
+/* LETRAS LIGHTYEAR */
+
+.llanta span {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: white;
+}
+
+/* NÚMERO 18 PERFECTAMENTE CENTRADO */
+
+.llanta strong {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 43px;
+    line-height: 1;
+    font-weight: 900;
+    font-style: normal;
+
+    color: #FFCE00;
+
+    -webkit-text-stroke: 1px white;
+
+    text-shadow: 2px 3px 0 #92000C;
+}
+
+/* RECURSOS ORIGINALES DE CARS */
+
+/* STICKER DEL 95 */
+
+.sticker95 {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+
+    width: 30%;
+    height: auto;
+
+    z-index: 3;
+
+    transform: rotate(-8deg);
+
+    filter: drop-shadow(2px 3px 2px #0004);
+
+    pointer-events: none;
+}
+
+/* LLANTA DE RAYO MCQUEEN */
+
+.llanta {
+    width: 135px;
+    height: 135px;
+
+    top: 65%;
+    left: 50%;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    transform: translate(-50%, -50%);
+
+    overflow: visible;
+}
+
+/* IMAGEN ORIGINAL DE LA LLANTA */
+
+.imagen-llanta {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    filter: drop-shadow(0 5px 6px #0008);
+
+    pointer-events: none;
+}
+
+/* NÚMERO 18 CENTRADO */
+
+.llanta strong {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 42px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+
+    color: #FFDA00;
+
+    -webkit-text-stroke: 1px white;
+
+    text-shadow:
+        2px 2px 0 #9C0000,
+        3px 3px 4px #0008;
+
+    pointer-events: none;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .llanta {
+        width: 110px;
+        height: 110px;
+    }
+
+    .llanta strong {
+        font-size: 34px;
+    }
+
+    .sticker95 {
+        bottom: 8px;
+        left: 8px;
+    }
+}
+
+/* DECORACIONES PREMIUM — CARS */
+
+/* TEXTURA DE CARROCERÍA */
+
+.sobre {
+    background:
+        repeating-linear-gradient(
+            125deg,
+            transparent 0px,
+            transparent 18px,
+            #ffffff12 19px,
+            transparent 21px
+        ),
+        linear-gradient(
+            135deg,
+            #FF3030,
+            #E60012,
+            #B00010
+        );
+
+    border: 2px solid #ffffff40;
+
+    box-shadow:
+        0 25px 60px #0009,
+        0 0 35px #ff001c60,
+        inset 0 0 20px #ffffff15;
+}
+
+/* COSTURA METÁLICA DE LA SOLAPA */
+
+.solapa::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+
+    background: #ffffff80;
+
+    clip-path: polygon(
+        0 0,
+        50% 96%,
+        100% 0,
+        50% 93%
+    );
+}
+
+/* TEXTO DE EDICIÓN ESPECIAL */
+
+.edicion-sobre {
+    position: absolute;
+    z-index: 2;
+
+    top: 13px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 85%;
+    text-align: center;
+    color: white;
+}
+
+.edicion-sobre span {
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    text-shadow: 1px 2px 3px #003b70;
+}
+
+.edicion-sobre small {
+    display: block;
+    margin-top: 6px;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* BANDERA INFERIOR */
+
+.franja-racing {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 22px;
+
+    background: repeating-conic-gradient(
+        #ffffff 0% 25%,
+        #111111 0% 50%
+    ) 0 0 / 22px 22px;
+
+    border-radius: 0 0 8px 8px;
+    z-index: 2;
+}
+
+/* ESTRELLAS CROMADAS */
+
+.estrella {
+    position: absolute;
+    z-index: 3;
+
+    font-size: 25px;
+
+    background: linear-gradient(
+        #ffffff,
+        #8b96a9,
+        #ffffff,
+        #b1bacb
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 5px #ffffff70);
+
+    animation: brillo 3s infinite;
+    pointer-events: none;
+}
+
+.estrella-1 {
+    top: 28px;
+    left: 15px;
+}
+
+.estrella-2 {
+    top: 28px;
+    right: 15px;
+    animation-delay: 1s;
+}
+
+.estrella-3 {
+    bottom: 35px;
+    left: 36%;
+    font-size: 16px;
+    animation-delay: 0.5s;
+}
+
+.estrella-4 {
+    bottom: 35px;
+    right: 36%;
+    font-size: 16px;
+    animation-delay: 1.5s;
+}
+
+@keyframes brillo {
+    0%, 100% {
+        opacity: 0.7;
+        scale: 0.9;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.15;
+    }
+}
+
+/* SELLO VIP */
+
+.sello-vip {
+    position: absolute;
+    z-index: 3;
+
+    bottom: 33px;
+    right: 12px;
+
+    padding: 6px 10px;
+
+    border: 2px solid #FFD700;
+    border-radius: 5px;
+
+    color: #FFD700;
+    background: #72000b;
+
+    transform: rotate(8deg);
+
+    box-shadow: 0 3px 8px #0005;
+}
+
+.sello-vip strong {
+    display: block;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.sello-vip small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+/* REUBICAR STICKER ORIGINAL */
+
+.sticker95 {
+    bottom: 30px;
+    left: 10px;
+    width: 28%;
+}
+
+/* DETALLES PARA CELULARES */
+
+@media (max-width: 480px) {
+    .edicion-sobre span {
+        font-size: 10px;
+    }
+
+    .edicion-sobre small {
+        font-size: 7px;
+    }
+
+    .sello-vip {
+        padding: 4px 6px;
+        right: 8px;
+    }
+
+    .sello-vip strong {
+        font-size: 18px;
+    }
+
+    .estrella {
+        font-size: 18px;
+    }
+}
+
+/* ================================= */
+/* DECORACIONES ORIGINALES DE CARS   */
+/* ================================= */
+
+/* LOGO DINOCO */
+
+.logo-dinoco {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    width: 17%;
+    height: 55px;
+
+    object-fit: contain;
+    z-index: 4;
+
+    transform: rotate(8deg);
+    filter: drop-shadow(1px 3px 3px #0005);
+
+    pointer-events: none;
+}
+
+/* LOGO RUST-EZE */
+
+.logo-rusteze {
+    position: absolute;
+    top: 34%;
+    left: 12px;
+
+    width: 22%;
+    height: 45px;
+
+    object-fit: contain;
+    z-index: 4;
+
+    transform: rotate(-10deg);
+    filter: drop-shadow(1px 3px 3px #0005);
+
+    pointer-events: none;
+}
+
+/* COPA PISTÓN */
+
+.copa-piston {
+    position: absolute;
+    bottom: 28px;
+    right: 14px;
+
+    width: 19%;
+    height: 85px;
+
+    object-fit: contain;
+    z-index: 4;
+
+    transform: rotate(6deg);
+    filter: drop-shadow(0 0 7px #ffce0060);
+
+    pointer-events: none;
+}
+
+/* SEÑAL RUTA 66 */
+
+.ruta66 {
+    position: absolute;
+    top: 34%;
+    right: 14px;
+
+    width: 12%;
+    height: 45px;
+
+    object-fit: contain;
+    z-index: 4;
+
+    transform: rotate(12deg);
+    filter: drop-shadow(1px 3px 3px #0005);
+
+    pointer-events: none;
+}
+
+/* OCULTAR SELLO VIP PROVISIONAL */
+
+.sello-vip {
+    display: none;
+}
+
+/* AJUSTAR TEXTO DE LA SOLAPA */
+
+.edicion-sobre {
+    top: 15px;
+    width: 58%;
+}
+
+.edicion-sobre span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.edicion-sobre small {
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+/* AJUSTAR STICKER DEL 95 */
+
+.sticker95 {
+    width: 29%;
+    bottom: 28px;
+    left: 12px;
+}
+
+/* LLANTA PRINCIPAL */
+
+.llanta {
+    z-index: 10;
+}
+
+/* REUBICAR ESTRELLAS */
+
+.estrella-1 {
+    top: 12px;
+    left: 18px;
+}
+
+.estrella-2 {
+    top: 65px;
+    right: 24%;
+}
+
+.estrella-3 {
+    bottom: 30px;
+    left: 34%;
+}
+
+.estrella-4 {
+    bottom: 30px;
+    right: 34%;
+}
+
+/* EFECTO DE BRILLO SOBRE EL SOBRE */
+
+.sobre::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        120deg,
+        transparent 25%,
+        #ffffff18 45%,
+        #ffffff35 50%,
+        #ffffff18 55%,
+        transparent 75%
+    );
+
+    background-size: 250% 100%;
+
+    animation: brilloSobre 6s infinite;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+@keyframes brilloSobre {
+    0%, 20% {
+        background-position: 150% 0;
+    }
+
+    70%, 100% {
+        background-position: -150% 0;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 480px) {
+
+    .logo-dinoco {
+        height: 40px;
+        right: 8px;
+    }
+
+    .logo-rusteze {
+        height: 32px;
+        left: 8px;
+    }
+
+    .copa-piston {
+        height: 60px;
+        right: 8px;
+    }
+
+    .ruta66 {
+        height: 32px;
+        right: 8px;
+    }
+
+    .edicion-sobre span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .edicion-sobre small {
+        font-size: 6px;
+    }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .sobre::after,
+    .estrella,
+    .instruccion {
+        animation: none;
+    }
+}
+
+/* ================================= */
+/* ANIMACIÓN DE APERTURA DEL SOBRE   */
+/* ================================= */
+
+/* GIRO DE LA LLANTA */
+
+.sobre.abriendo .imagen-llanta {
+    animation: giroMcQueen 1.2s ease-in-out forwards;
+}
+
+@keyframes giroMcQueen {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(1080deg);
+    }
+}
+
+/* EL NÚMERO 18 PERMANECE CENTRADO */
+
+.sobre.abriendo .llanta {
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+/* RETIRAR EL SELLO */
+
+.sobre.abriendo .llanta {
+    animation: retirarSello 0.7s 1.2s forwards;
+}
+
+@keyframes retirarSello {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100%)
+                   scale(0.3);
+    }
+}
+
+/* APERTURA DE LA SOLAPA */
+
+.sobre.abriendo .solapa {
+    z-index: 6;
+    animation: abrirSolapa 1s 1.8s forwards;
+}
+
+@keyframes abrirSolapa {
+    0% {
+        transform: rotateX(0deg);
+    }
+
+    100% {
+        transform: rotateX(180deg);
+    }
+}
+
+/* OCULTAR DECORACIONES DE LA SOLAPA */
+
+.sobre.abriendo .edicion-sobre,
+.sobre.abriendo .logo-dinoco {
+    animation: desaparecer 0.5s 1.5s forwards;
+}
+
+@keyframes desaparecer {
+    to {
+        opacity: 0;
+    }
+}
+
+/* TRANSICIÓN CINEMATOGRÁFICA */
+
+#bienvenida.salida {
+    animation: salidaCinematografica 1s forwards;
+}
+
+@keyframes salidaCinematografica {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+/* ENTRADA DE LA INVITACIÓN */
+
+#invitacion.entrada {
+    animation: entradaCinematografica 1.5s ease;
+}
+
+@keyframes entradaCinematografica {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    .sobre.abriendo *,
+    #bienvenida.salida,
+    #invitacion.entrada {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+    }
+}
+
+/* CONTROL MUSICAL — REWIND '12 */
+
+#controlMusica {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+    border: 3px solid #C5CBD5;
+
+    background: linear-gradient(
+        135deg,
+        #FF0018,
+        #A50012
+    );
+
+    color: #FFDA00;
+
+    font-size: 26px;
+    font-weight: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 9999;
+
+    box-shadow:
+        0 0 15px #FF001870,
+        0 5px 15px #0008;
+
+    transition: transform 0.3s ease;
+}
+
+#controlMusica:hover {
+    transform: scale(1.1);
+}
+
+#controlMusica:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 480px) {
+
+    #controlMusica {
+        width: 48px;
+        height: 48px;
+
+        bottom: 18px;
+        right: 18px;
+
+        font-size: 22px;
+    }
+
+}
+
+/* =====================================
+   FASE 8 — BACK TO 2012
+   ===================================== */
+
+#invitacion {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    color: white;
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #9b001d70,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #007bdc70,
+            transparent 45%
+        ),
+        #08152f;
+}
+
+.archivo-cars {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 25px 20px 50px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* BANDERAS A CUADROS */
+
+.bandera-carreras {
+    height: 28px;
+    width: 100%;
+    margin: 15px 0 30px;
+    background: conic-gradient(
+        #ffffff 25%,
+        #101010 0 50%,
+        #ffffff 0 75%,
+        #101010 0
+    );
+    background-size: 28px 28px;
+    border: 2px solid #c5cbd5;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+
+/* ENCABEZADO */
+
+.archivo-edicion {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #c5cbd5;
+}
+
+.titulo-archivo {
+    font-size: clamp(38px, 9vw, 85px);
+    font-weight: 1000;
+    font-style: italic;
+    line-height: 1;
+    margin: 20px 0 12px;
+    color: #ffcf00;
+    text-shadow:
+        3px 3px 0 #a80018,
+        5px 5px 0 #600010,
+        0 0 25px #ffcf0030;
+}
+
+.archivo-subtitulo {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #bfc8db;
+}
+
+/* PATROCINADORES */
+
+.patrocinadores-cars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px auto;
+}
+
+.patrocinadores-cars img {
+    width: 85px;
+    height: 75px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px #0008);
+}
+
+/* TELEVISIÓN RETRO */
+
+.televisor-retro {
+    position: relative;
+    max-width: 650px;
+    margin: 30px auto 20px;
+    padding: 18px;
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        #eeeeee,
+        #9da3ad 35%,
+        #555b65 70%,
+        #c5cbd5
+    );
+    border: 4px solid #777e89;
+    box-shadow:
+        inset 3px 3px 5px #ffffff90,
+        inset -5px -5px 10px #0005,
+        0 15px 40px #0009;
+    box-sizing: border-box;
+}
+
+.marca-tv {
+    display: flex;
+    justify-content: space-between;
+    color: #20242b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 0 5px 12px;
+}
+
+.marca-tv span {
+    font-size: 9px;
+}
+
+.cuerpo-tv {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.marco-pantalla {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    background: #161719;
+    border-radius: 22px;
+    box-shadow: inset 0 0 10px #000;
+}
+
+.pantalla-vhs {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #000;
+    isolation: isolate;
+}
+
+.foto-recuerdo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* EFECTOS VHS */
+
+.lineas-vhs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        #00000025 4px,
+        #00000025 5px
+    );
+    z-index: 2;
+}
+
+.estatica-vhs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        #ffffff08,
+        #00000010 2px,
+        #ffffff15 4px
+    );
+    opacity: 0;
+    z-index: 3;
+}
+
+#invitacion.entrada .estatica-vhs {
+    animation: encendidoVHS 1.8s ease-out both;
+}
+
+@keyframes encendidoVHS {
+    0% {
+        opacity: 1;
+        background-color: #aaaaaa;
+    }
+    20% {
+        opacity: 0.3;
+    }
+    40% {
+        opacity: 0.8;
+    }
+    60% {
+        opacity: 0.15;
+    }
+    80% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* TEXTOS DE GRABACIÓN */
+
+.grabacion,
+.fecha-vhs,
+.play-vhs {
+    position: absolute;
+    z-index: 4;
+    color: white;
+    font-family: monospace;
+    font-size: clamp(10px, 2vw, 16px);
+    font-weight: bold;
+    text-shadow: 2px 2px 3px black;
+}
+
+.grabacion {
+    top: 12px;
+    left: 12px;
+}
+
+.grabacion i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: red;
+    animation: parpadeoRec 1.5s infinite;
+}
+
+@keyframes parpadeoRec {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+.fecha-vhs {
+    bottom: 12px;
+    right: 12px;
+}
+
+.play-vhs {
+    bottom: 12px;
+    left: 12px;
+}
+
+/* CONTROLES DEL TELEVISOR */
+
+.controles-tv {
+    width: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.perilla {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 3px solid #d0d0d0;
+    background: linear-gradient(
+        145deg,
+        #555,
+        #111
+    );
+    box-shadow: 2px 3px 5px #0008;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.perilla::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 3px;
+    height: 10px;
+    background: #ccc;
+    transform: rotate(25deg);
+}
+
+.perilla.pequena {
+    width: 30px;
+    height: 30px;
+}
+
+.parlante-tv {
+    width: 40px;
+    height: 65px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        0deg,
+        #222 0px,
+        #222 3px,
+        #777 4px,
+        #777 7px
+    );
+}
+
+.luz-tv {
+    width: 8px;
+    height: 8px;
+    background: #ff0018;
+    border-radius: 50%;
+    box-shadow: 0 0 8px red;
+}
+
+.pie-tv {
+    color: #20242b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 14px;
+}
+
+/* BOTÓN DEL RECUERDO */
+
+.boton-recuerdo {
+    background: transparent;
+    border: 1px solid #c5cbd5;
+    border-radius: 6px;
+    padding: 12px 22px;
+    color: #c5cbd5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-recuerdo:hover {
+    background: #c5cbd5;
+    color: #08152f;
+}
+
+/* TRANSICIÓN 2012 — 2027 */
+
+.linea-tiempo-cars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 55px auto 30px;
+}
+
+.etapa {
+    display: flex;
+    flex-direction: column;
+}
+
+.etapa strong {
+    font-size: clamp(36px, 9vw, 75px);
+    font-weight: 1000;
+    font-style: italic;
+}
+
+.etapa span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #c5cbd5;
+}
+
+.etapa-2012 strong {
+    color: #ff263d;
+    text-shadow: 0 0 20px #ff001850;
+}
+
+.etapa-2027 strong {
+    color: #36aaff;
+    text-shadow: 0 0 20px #009fff50;
+}
+
+.conexion-cars img {
+    width: clamp(50px, 13vw, 100px);
+    filter: drop-shadow(0 0 10px #ffcf0050);
+}
+
+.frase-regreso {
+    font-size: clamp(24px, 5vw, 42px);
+    font-style: italic;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.frase-secundaria {
+    color: #c5cbd5;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 20px auto;
+}
+
+.ruta-archivo {
+    width: 65px;
+    margin: 20px auto;
+}
+
+/* VISUALIZADOR DE FOTO COMPLETA */
+
+#modalRecuerdo {
+    width: min(90vw, 900px);
+    max-height: 90vh;
+    padding: 15px;
+    background: #101522;
+    color: white;
+    border: 2px solid #c5cbd5;
+    border-radius: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#modalRecuerdo::backdrop {
+    background: #000000df;
+    backdrop-filter: blur(6px);
+}
+
+#modalRecuerdo img {
+    display: block;
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#modalRecuerdo p {
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+#cerrarRecuerdo {
+    display: block;
+    margin: 0 0 10px auto;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: #d90018;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .archivo-cars {
+        padding: 15px 12px 35px;
+    }
+
+    .televisor-retro {
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .cuerpo-tv {
+        gap: 6px;
+    }
+
+    .marco-pantalla {
+        padding: 6px;
+    }
+
+    .controles-tv {
+        width: 30px;
+        gap: 10px;
+    }
+
+    .perilla {
+        width: 28px;
+        height: 28px;
+    }
+
+    .perilla.pequena {
+        width: 21px;
+        height: 21px;
+    }
+
+    .parlante-tv {
+        width: 25px;
+        height: 40px;
+    }
+
+    .patrocinadores-cars {
+        gap: 15px;
+    }
+
+    .patrocinadores-cars img {
+        width: 65px;
+        height: 55px;
+    }
+
+    .marca-tv,
+    .pie-tv {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .linea-tiempo-cars {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grabacion i,
+    #invitacion.entrada .estatica-vhs {
+        animation: none;
+    }
+}
+
+/* =====================================
+   PRESENTACIÓN PRINCIPAL — CARS 18
+   ===================================== */
+
+.presentacion-cars {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 20px 15px;
+    box-sizing: border-box;
+    text-align: center;
+    overflow: hidden;
+}
+
+.edicion-principal {
+    color: #c5cbd5;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.titulo-birthday {
+    position: relative;
+    z-index: 2;
+    margin: 25px auto 10px;
+    text-align: center;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.titulo-birthday span {
+    display: block;
+    font-size: clamp(28px, 7vw, 65px);
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #dce1e9 45%,
+        #87919f 50%,
+        #ffffff 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.titulo-birthday strong {
+    display: block;
+    font-size: clamp(100px, 24vw, 210px);
+    color: #e60018;
+
+    -webkit-text-stroke: 2px #ffcf00;
+
+    text-shadow:
+        4px 4px 0 #870010,
+        7px 7px 0 #450008,
+        0 0 30px #ff001850;
+
+    margin-top: 8px;
+}
+
+.linea-cromada {
+    width: 80%;
+    height: 8px;
+    margin: 20px auto 25px;
+
+    background: linear-gradient(
+        #ffffff,
+        #777e89,
+        #ffffff
+    );
+
+    clip-path: polygon(
+        0 0, 100% 0, 94% 100%, 6% 100%
+    );
+}
+
+.frase-birthday {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(22px, 5vw, 38px);
+    font-style: italic;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.25;
+    text-align: center;
+    margin: 15px auto;
+}
+
+.frase-birthday span {
+    color: #ffcf00;
+}
+
+.subtitulo-birthday {
+    color: #c5cbd5;
+    font-size: clamp(13px, 3vw, 17px);
+    text-align: center;
+    line-height: 1.6;
+    margin: 15px auto;
+}
+
+/* LÍNEAS DE VELOCIDAD */
+
+.velocidad-roja,
+.velocidad-azul {
+    position: absolute;
+    top: 110px;
+    width: 24%;
+    height: 35px;
+    transform: skewX(-30deg);
+    opacity: 0.8;
+}
+
+.velocidad-roja {
+    left: -20px;
+    background: linear-gradient(
+        90deg,
+        #ff0018,
+        transparent
+    );
+}
+
+.velocidad-azul {
+    right: -20px;
+    background: linear-gradient(
+        270deg,
+        #009fff,
+        transparent
+    );
+}
+
+/* PERSONAJES PRINCIPALES */
+
+.autos-presentacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto 5px;
+}
+
+.autos-presentacion img {
+    width: 45%;
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 12px #0008);
+}
+
+@media (max-width: 480px) {
+
+    .presentacion-cars {
+        padding: 35px 12px 10px;
+    }
+
+    .edicion-principal {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .autos-presentacion {
+        gap: 5px;
+    }
+
+    .velocidad-roja,
+    .velocidad-azul {
+        top: 85px;
+        height: 20px;
+    }
+}
+
+/* ENTRADA CINEMATOGRÁFICA CARS */
+
+#invitacion.entrada .autos-presentacion img:first-child {
+    animation: entradaMcQueenRojo 1.5s ease-out 0.5s both;
+}
+
+#invitacion.entrada .autos-presentacion img:last-child {
+    animation: entradaMcQueenDinoco 1.5s ease-out 0.5s both;
+}
+
+@keyframes entradaMcQueenRojo {
+    from {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes entradaMcQueenDinoco {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* APARICIÓN DEL TÍTULO */
+
+#invitacion.entrada .titulo-birthday {
+    animation: entradaTituloCars 1.2s ease-out both;
+}
+
+@keyframes entradaTituloCars {
+    from {
+        transform: scale(0.75);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ILUMINACIÓN DE LOS AUTOS */
+
+.autos-presentacion img:first-child {
+    filter: drop-shadow(0 0 18px #ff001870);
+}
+
+.autos-presentacion img:last-child {
+    filter: drop-shadow(0 0 18px #009fff70);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #invitacion.entrada .autos-presentacion img,
+    #invitacion.entrada .titulo-birthday {
+        animation: none;
+    }
+}
+
+/* =====================================
+   FASE 9 — THE NEXT LAP
+   ===================================== */
+
+.race-evento {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px 20px 45px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+}
+
+/* ENCABEZADO DEL EVENTO */
+
+.trofeo-evento {
+    display: block;
+    width: 125px;
+    height: auto;
+    margin: 30px auto 20px;
+    filter: drop-shadow(0 0 20px #ffcf0045);
+}
+
+.evento-edicion {
+    color: #c5cbd5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.evento-titulo {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(45px, 10vw, 95px);
+    font-style: italic;
+    color: #ffcf00;
+    line-height: 1.1;
+    margin: 20px 0 10px;
+    text-shadow:
+        3px 3px 0 #b00018,
+        6px 6px 0 #65000d;
+}
+
+.evento-nombre {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(23px, 5vw, 42px);
+    font-style: italic;
+    color: #ffffff;
+    margin: 15px auto;
+}
+
+.evento-eslogan {
+    color: #c5cbd5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* TARJETA DE INFORMACIÓN */
+
+.evento-informacion {
+    position: relative;
+    margin: 35px auto;
+    max-width: 650px;
+    padding: 25px;
+    background: linear-gradient(
+        145deg,
+        #172b49,
+        #081326
+    );
+    border: 2px solid #9ba6b8;
+    border-radius: 18px;
+    box-shadow:
+        0 12px 35px #0007,
+        inset 0 0 20px #ffffff05;
+    text-align: left;
+}
+
+.evento-dato {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.evento-dato:last-child {
+    border-bottom: none;
+}
+
+.evento-icono {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    border: 2px solid #c5cbd5;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 25px;
+    font-style: italic;
+    color: #ffcf00;
+    box-shadow: 0 5px 12px #0005;
+}
+
+.evento-icono.rojo {
+    background: linear-gradient(
+        145deg,
+        #ff2035,
+        #a00013
+    );
+}
+
+.evento-icono.azul {
+    background: linear-gradient(
+        145deg,
+        #009fff,
+        #004a98
+    );
+}
+
+.evento-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.evento-texto span {
+    display: block;
+    color: #ffcf00;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.evento-texto h3 {
+    font-size: clamp(18px, 4vw, 25px);
+    font-weight: 900;
+    color: white;
+    margin: 0 0 5px;
+}
+
+.evento-texto p {
+    color: #c5cbd5;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 3px 0;
+}
+
+/* CUENTA REGRESIVA */
+
+.race-countdown {
+    margin: 55px auto 30px;
+    padding: 25px 18px;
+    max-width: 650px;
+    border-radius: 25px;
+    border: 3px solid #9ba6b8;
+    background: radial-gradient(
+        ellipse at top,
+        #1b2e4b,
+        #060b15 75%
+    );
+    box-shadow:
+        0 10px 30px #0008,
+        inset 0 0 20px #0009;
+}
+
+.countdown-edicion {
+    color: #c5cbd5;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.race-countdown h2 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(23px, 5vw, 38px);
+    font-style: italic;
+    color: #ffcf00;
+    margin: 15px auto;
+}
+
+/* VELOCÍMETRO */
+
+.velocimetro {
+    max-width: 420px;
+    margin: 15px auto 5px;
+}
+
+.velocimetro svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#agujaVelocimetro {
+    transform-origin: 160px 155px;
+    transition: transform 0.8s ease;
+    filter: drop-shadow(0 0 5px #ffcf00);
+}
+
+/* CONTADOR DIGITAL */
+
+.contador-cars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.contador-unidad {
+    background: linear-gradient(
+        #111b2c,
+        #03060c
+    );
+    border: 1px solid #8794aa;
+    border-radius: 10px;
+    padding: 18px 5px;
+    box-shadow: inset 0 0 12px #000;
+}
+
+.contador-unidad strong {
+    display: block;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(28px, 7vw, 58px);
+    font-variant-numeric: tabular-nums;
+    color: #ffcf00;
+    text-shadow: 0 0 12px #ffcf0040;
+}
+
+.contador-unidad span {
+    display: block;
+    color: #c5cbd5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 7px;
+}
+
+#estadoCarrera {
+    color: #c5cbd5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* LOGOS INFERIORES */
+
+.logos-evento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin: 35px auto;
+}
+
+.logos-evento img {
+    width: 85px;
+    height: 65px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px #0007);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .race-evento {
+        padding: 15px 12px 35px;
+    }
+
+    .evento-informacion {
+        padding: 12px 15px;
+    }
+
+    .evento-dato {
+        gap: 12px;
+        padding: 18px 0;
+    }
+
+    .evento-icono {
+        width: 52px;
+        height: 52px;
+        font-size: 19px;
+    }
+
+    .evento-texto span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .race-countdown {
+        padding: 20px 10px;
+    }
+
+    .contador-cars {
+        gap: 6px;
+    }
+
+    .contador-unidad {
+        padding: 14px 3px;
+    }
+
+    .contador-unidad span {
+        font-size: 8px;
+    }
+
+    .logos-evento {
+        gap: 15px;
+    }
+
+    .logos-evento img {
+        width: 65px;
+        height: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #agujaVelocimetro {
+        transition: none;
+    }
+}
+
+/* =====================================
+   SECRET LOCATION — RUTA 66
+   ===================================== */
+
+.icono-ruta-secreta {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px #0008);
+}
+
+.evento-texto .ubicacion-secreta {
+    color: #c5cbd5;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* BOTÓN INTERACTIVO GOOGLE MAPS */
+
+.boton-maps {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    margin: 18px 0 10px;
+    padding: 15px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #ff263d,
+        #c60018,
+        #850010
+    );
+
+    border: 2px solid #ffcf00;
+    border-radius: 10px;
+
+    color: #ffcf00;
+    text-decoration: none;
+
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(13px, 3vw, 19px);
+    font-style: italic;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 5px 0 #65000d,
+        0 0 18px #ff001840;
+
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+/* BRILLO ANIMADO */
+
+.boton-maps::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff45,
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    animation: brilloMaps 3s infinite;
+    pointer-events: none;
+}
+
+@keyframes brilloMaps {
+    0% {
+        left: -100%;
+    }
+
+    50%, 100% {
+        left: 150%;
+    }
+}
+
+/* EFECTO AL PRESIONAR */
+
+.boton-maps:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 0 #65000d,
+        0 0 25px #ffcf0060;
+}
+
+.boton-maps:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #65000d;
+}
+
+.evento-texto .icono-maps,
+.evento-texto .flecha-maps {
+    display: inline-block;
+    font-size: 20px;
+    margin: 0;
+}
+
+.evento-texto .mensaje-maps {
+    color: #8794aa;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .boton-maps {
+        padding: 12px 9px;
+        gap: 6px;
+        letter-spacing: 0;
+    }
+
+    .evento-texto .icono-maps,
+    .evento-texto .flecha-maps {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton-maps::before {
+        animation: none;
+    }
+}
+
+/* SECRET LOCATION — DISEÑO CORREGIDO */
+
+.ubicacion-fila {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 15px 20px;
+    align-items: center;
+}
+
+.ubicacion-fila .boton-maps {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 5px auto 0;
+    padding: 17px 12px;
+    text-align: center;
+    font-size: clamp(15px, 4vw, 22px);
+    border-radius: 10px;
+}
+
+.mensaje-secreto {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #c5cbd5;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+
+    .ubicacion-fila {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ubicacion-fila .boton-maps {
+        padding: 15px 8px;
+    }
+}
+
+/* ========================================
+   LIFE IS A HIGHWAY - MEMORY COLLECTION
+   ======================================== */
+
+.memory-road {
+    width: min(94%, 850px);
+    margin: 80px auto;
+    padding: 15px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.memory-road * {
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.memory-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.memory-trophy {
+    width: 85px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px #ffd00055);
+}
+
+.memory-header p {
+    color: #ffcf00;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin: 12px 0;
+}
+
+.memory-header h2 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(36px, 8vw, 76px);
+    font-style: italic;
+    line-height: 1.05;
+    margin: 15px 0;
+
+    background: linear-gradient(
+        #ffffff,
+        #ffed8a,
+        #ffbf00,
+        #e88300
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(3px 4px 0 #9c0015);
+}
+
+.memory-header > span {
+    color: #c5cbd5;
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+/* TARJETAS DE COMPETICIÓN */
+
+.memory-stage {
+    position: relative;
+    padding: clamp(16px, 4vw, 35px);
+    border: 3px solid #bfc5ce;
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 30px #0005,
+        0 12px 30px #0006;
+}
+
+.memory-red {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 30px,
+            #ffffff09 30px 60px
+        ),
+        linear-gradient(135deg, #f31a32, #980015, #52000a);
+
+    padding-bottom: 105px;
+}
+
+.memory-blue {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 30px,
+            #ffffff09 30px 60px
+        ),
+        linear-gradient(135deg, #009ee8, #005ba8, #06294e);
+}
+
+.memory-stage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.memory-stage-header img {
+    width: 32%;
+    max-width: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 5px #0007);
+}
+
+.memory-stage-header small {
+    color: #ffcf00;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.memory-stage-header h3 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(23px, 5vw, 45px);
+    font-style: italic;
+    margin: 8px 0;
+    text-shadow: 3px 3px #0005;
+}
+
+.memory-stage-header p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* FOTOGRAFÍAS POLAROID */
+
+.memory-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.childhood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.current-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.memory-photo {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 8px 12px;
+    border: none;
+    border-radius: 3px;
+    background: #fff5e4;
+    color: #222;
+    cursor: zoom-in;
+    box-shadow: 0 8px 15px #0006;
+    transition: transform .35s ease;
+}
+
+.memory-photo:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.memory-photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.memory-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.memory-photo span {
+    display: block;
+    margin-top: 12px;
+    font-size: clamp(8px, 2vw, 12px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.memory-photo:hover {
+    position: relative;
+    z-index: 3;
+    transform: rotate(0) scale(1.05);
+}
+
+.current-grid .memory-photo {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #aeb7c5,
+        #edf3f8
+    );
+}
+
+.memory-mater {
+    position: absolute;
+    bottom: 0;
+    right: 15px;
+    width: 125px;
+    max-height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 6px #0008);
+}
+
+/* CARRETERA ANIMADA */
+
+.memory-highway {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #292929;
+    border-top: 4px solid #aeb5c0;
+    border-bottom: 4px solid #aeb5c0;
+
+    margin: 35px 0;
+    padding: 18px 12px;
+    border-radius: 5px;
+}
+
+.memory-highway span {
+    font-family: Impact, sans-serif;
+    font-size: 24px;
+    color: #ffcf00;
+}
+
+.highway-track {
+    flex: 1;
+    height: 5px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #ffcf00 0 25px,
+        transparent 25px 45px
+    );
+
+    animation: memoryRoadMove 1.5s linear infinite;
+}
+
+@keyframes memoryRoadMove {
+    to {
+        background-position: -45px 0;
+    }
+}
+
+/* FOTOGRAFÍA PRINCIPAL */
+
+.memory-hero {
+    padding: clamp(12px, 4vw, 28px);
+    background: linear-gradient(145deg, #333, #111);
+    border: 4px solid #c5cbd5;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 30px #ffffff15;
+    margin-bottom: 35px;
+}
+
+.memory-hero > p:first-child {
+    color: #ffcf00;
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin: 8px 0 20px;
+}
+
+.memory-hero-photo {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 0;
+    border: 2px solid #c5cbd5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #111;
+    cursor: zoom-in;
+}
+
+.memory-hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.memory-hero h3 {
+    color: #ffcf00;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-style: italic;
+    font-size: clamp(25px, 5vw, 44px);
+    margin: 22px 0 10px;
+}
+
+.memory-hero p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* BANDERA DE META */
+
+.memory-checkered {
+    height: 24px;
+    margin-top: 25px;
+
+    background: conic-gradient(
+        #ffffff 25%,
+        #111111 0 50%,
+        #ffffff 0 75%,
+        #111111 0
+    );
+
+    background-size: 24px 24px;
+    border: 1px solid #999;
+}
+
+/* NIVEL 18 */
+
+.memory-level {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(42px, 9vw, 85px);
+    font-style: italic;
+    text-align: center;
+    color: #ffcf00;
+    text-shadow: 4px 5px #00244b;
+    margin: 25px 0 0;
+}
+
+.memory-sponsors {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.memory-sponsors img {
+    width: 22%;
+    max-width: 95px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.memory-ending {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-style: italic;
+    color: #ffcf00;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* VISOR INTERACTIVO */
+
+.memory-viewer {
+    position: fixed;
+    width: fit-content;
+    max-width: 94vw;
+    max-height: 94vh;
+    margin: auto;
+    padding: 12px;
+    border: 2px solid #c5cbd5;
+    border-radius: 12px;
+    background: #111;
+    overflow: visible;
+    z-index: 99999;
+}
+
+.memory-viewer::backdrop {
+    background: #000e;
+    backdrop-filter: blur(8px);
+}
+
+.memory-viewer img {
+    display: block;
+    max-width: 85vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+#closeMemory {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 38px;
+    height: 38px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #d00018;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* APARICIÓN PROGRESIVA */
+
+.memory-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.memory-reveal.memory-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .memory-road {
+        padding: 5px;
+        margin: 50px auto;
+    }
+
+    .memory-grid {
+        gap: 10px;
+    }
+
+    .memory-photo {
+        padding: 5px 5px 9px;
+    }
+
+    .memory-stage-header p {
+        font-size: 11px;
+    }
+
+    .memory-red {
+        padding-bottom: 90px;
+    }
+
+    .memory-mater {
+        width: 100px;
+        max-height: 85px;
+    }
+
+    .memory-header p {
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .memory-road *,
+    .memory-road *::before,
+    .memory-road *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .memory-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =====================================
+   FASE 10 - PISTON CUP EXPERIENCE
+   MCQUEEN & DINOCO EDITION
+===================================== */
+
+.evento-informacion.racing-premium {
+    width: min(94%, 760px);
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 22px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: linear-gradient(
+        145deg, #17283e, #08152f
+    );
+    border: 2px solid #aeb9c8;
+    border-radius: 24px;
+    box-shadow:
+        0 15px 40px #0008,
+        inset 0 1px 2px #ffffff50;
+    text-align: center;
+}
+
+/* FECHA Y HORA */
+
+.racing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.racing-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 8px;
+    border: 2px solid #dce3eb;
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 8px 20px #0006;
+}
+
+/* ROJO RAYO MCQUEEN */
+
+.racing-red {
+    background: linear-gradient(
+        145deg,
+        #ff4435,
+        #ed071c 45%,
+        #98000e
+    );
+}
+
+/* AZUL DINOCO */
+
+.racing-blue {
+    background: linear-gradient(
+        145deg,
+        #70dcff,
+        #009de0 45%,
+        #005fae
+    );
+}
+
+.racing-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        125deg,
+        transparent 0 25px,
+        #ffffff0d 25px 48px
+    );
+    pointer-events: none;
+}
+
+.racing-label {
+    display: block;
+    color: #ffdc00;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.racing-number {
+    display: block;
+    margin: 12px 0;
+    font-size: clamp(36px, 8vw, 90px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.1;
+    color: #ffdc00;
+    -webkit-text-stroke: 1px #9c0011;
+    text-shadow:
+        0 3px 0 #9c0011,
+        0 6px 10px #0005;
+}
+
+.racing-blue .racing-number {
+    -webkit-text-stroke: 1px #00568c;
+    text-shadow:
+        0 3px 0 #00568c,
+        0 6px 10px #0005;
+}
+
+.racing-card h3 {
+    color: #ffffff;
+    font-size: clamp(20px, 4vw, 32px);
+    font-style: italic;
+    margin: 8px 0;
+}
+
+.racing-card p {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 8px 0 0;
+}
+
+/* UBICACIÓN SECRETA */
+
+.racing-location {
+    padding: 25px 16px;
+    background: linear-gradient(
+        145deg, #17253b, #0b1424
+    );
+    border: 1px solid #8c9bad;
+    border-radius: 18px;
+}
+
+.racing-lock {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.racing-location h3 {
+    color: #ffdc00;
+    font-size: clamp(24px, 5vw, 40px);
+    font-style: italic;
+    margin: 12px 0 22px;
+    text-shadow: 2px 3px 0 #a90012;
+}
+
+/* BOTÓN INTERACTIVO GOOGLE MAPS */
+
+.racing-map {
+    display: block;
+    padding: 17px 10px;
+    background: linear-gradient(
+        135deg, #ff302d, #d00016, #98000e
+    );
+    border: 2px solid #ffdc00;
+    border-radius: 12px;
+    color: #ffdc00;
+    text-decoration: none;
+    font-size: clamp(13px, 3vw, 21px);
+    font-weight: 900;
+    font-style: italic;
+    box-shadow: 0 5px 0 #75000c;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.racing-map:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 8px 0 #75000c,
+        0 0 25px #ffdc0050;
+}
+
+.racing-map:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #75000c;
+}
+
+.racing-location small {
+    display: block;
+    margin-top: 18px;
+    color: #c5cbd5;
+    font-size: 11px;
+}
+
+/* DRESS CODE SIN IMÁGENES */
+
+.racing-dress {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.racing-dress h3 {
+    font-size: clamp(34px, 8vw, 64px);
+    font-weight: 900;
+    font-style: italic;
+    color: #ffdc00;
+    -webkit-text-stroke: 1px #b50016;
+    text-shadow: 0 4px 0 #a90012;
+    margin: 15px 0 0;
+}
+
+.racing-dress h4 {
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: 900;
+    font-style: italic;
+    color: #39bfff;
+    text-shadow: 0 4px 0 #005ca9;
+    margin: 5px 0 18px;
+}
+
+.racing-phrase {
+    color: #c5cbd5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* FRANJAS DE COMPETICIÓN */
+
+.racing-stripes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 25px auto 0;
+    width: 65%;
+}
+
+.racing-stripes span {
+    height: 9px;
+    transform: skewX(-25deg);
+}
+
+.racing-stripes span:nth-child(1) {
+    background: #ed071c;
+    flex: 4;
+}
+
+.racing-stripes span:nth-child(2) {
+    background: #ffdc00;
+    flex: 1;
+}
+
+.racing-stripes span:nth-child(3) {
+    background: #009de0;
+    flex: 4;
+}
+
+/* BANDERA DE META */
+
+.racing-checkered {
+    height: 20px;
+    background: conic-gradient(
+        #fff 25%,
+        #111 0 50%,
+        #fff 0 75%,
+        #111 0
+    );
+    background-size: 20px 20px;
+    border-radius: 3px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .evento-informacion.racing-premium {
+        padding: 12px;
+        gap: 18px;
+    }
+
+    .racing-grid {
+        gap: 10px;
+    }
+
+    .racing-card {
+        padding: 22px 5px;
+    }
+
+    .racing-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .racing-card p {
+        font-size: 9px;
+    }
+
+    .racing-location {
+        padding: 20px 10px;
+    }
+
+}
+
+/* FIN FASE 10 */
+
+
+/* =====================================
+   FASE 10.2 - VELOCIMETRO GIGANTE
+   PISTON CUP EDITION
+===================================== */
+
+.race-countdown {
+    width: min(96%, 850px);
+    max-width: 850px;
+    margin: 45px auto;
+    padding: clamp(16px, 4vw, 35px);
+    box-sizing: border-box;
+    position: relative;
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #233c58,
+        #101b2c 55%,
+        #050a12
+    );
+
+    border: 3px solid #c5cbd5;
+    border-radius: 28px;
+
+    box-shadow:
+        0 0 0 5px #354259,
+        0 0 0 7px #8793a5,
+        0 20px 50px #0009,
+        inset 0 0 35px #0008;
+}
+
+/* TITULO DEL CONTADOR */
+
+.race-countdown .countdown-edicion {
+    color: #dce3eb;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.race-countdown h2 {
+    color: #ffdc00;
+    font-size: clamp(24px, 6vw, 48px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.2;
+
+    -webkit-text-stroke: 1px #b50016;
+
+    text-shadow:
+        0 3px 0 #a90012,
+        0 5px 0 #75000c,
+        0 8px 15px #0009;
+
+    margin: 15px auto 30px;
+}
+
+/* VELOCIMETRO PRINCIPAL */
+
+.race-countdown .velocimetro {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse at center,
+        #172b43,
+        #05080d 75%
+    );
+
+    border: 6px solid #aeb9c8;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 0 3px #465366,
+        0 0 0 5px #dce3eb,
+        inset 0 0 30px #000,
+        0 12px 30px #0008;
+}
+
+.race-countdown .velocimetro svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+
+    filter: drop-shadow(
+        0 0 8px #009de040
+    );
+}
+
+/* AGUJA DORADA */
+
+#agujaVelocimetro {
+    filter: drop-shadow(
+        0 0 5px #ffdc00
+    );
+}
+
+/* NUMEROS DE LA CUENTA REGRESIVA */
+
+#diasRace,
+#horasRace,
+#minutosRace,
+#segundosRace {
+    color: #ffdc00;
+    font-size: clamp(24px, 6vw, 65px);
+    font-weight: 900;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+
+    text-shadow:
+        0 3px 0 #b36b00,
+        0 0 15px #ffdc0040;
+}
+
+/* MENSAJE INFERIOR */
+
+#estadoCarrera {
+    color: #ffdc00;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* FRANJA DE META */
+
+.race-countdown::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 20px;
+    margin-top: 25px;
+
+    background: conic-gradient(
+        #fff 25%,
+        #111 0 50%,
+        #fff 0 75%,
+        #111 0
+    );
+
+    background-size: 20px 20px;
+    border-radius: 3px;
+}
+
+/* VERSION PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .race-countdown {
+        width: 94%;
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .race-countdown .velocimetro {
+        padding: 8px;
+        border-width: 4px;
+    }
+
+    .race-countdown .countdown-edicion {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
+
+/* FIN FASE 10.2 */
+/* ==================================
+   FASE 11 - PISTON CUP VIP ACCESS
+================================== */
+
+.vip-access {
+    width: min(92%, 750px);
+    margin: 80px auto;
+    text-align: center;
+    color: white;
+    box-sizing: border-box;
+}
+
+.vip-edicion {
+    color: #ffdc00;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.vip-access > h2 {
+    font-size: clamp(45px, 10vw, 85px);
+    font-weight: 1000;
+    font-style: italic;
+    color: #ffdc00;
+    margin: 12px 0;
+    line-height: 1.1;
+
+    -webkit-text-stroke: 1px #d50019;
+
+    text-shadow:
+        0 4px 0 #bd0016,
+        0 7px 0 #75000c,
+        0 12px 25px #0009;
+}
+
+.vip-subtitulo {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    color: #c5cbd5;
+}
+
+/* TICKET PRINCIPAL */
+
+.vip-ticket {
+    background: #101318;
+    border: 2px solid #d8b64c;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #0008;
+    text-align: left;
+}
+
+/* CABECERA MCQUEEN Y DINOCO */
+
+.vip-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(16px, 4vw, 35px);
+
+    background: linear-gradient(
+        115deg,
+        #8e0010 0%,
+        #ed071c 58%,
+        #ffdc00 58%,
+        #ffdc00 60%,
+        #008fd3 60%,
+        #004d91 100%
+    );
+}
+
+.vip-cabecera img {
+    width: clamp(35px, 10vw, 85px);
+    object-fit: contain;
+}
+
+.vip-cabecera small {
+    font-size: clamp(8px, 2vw, 12px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.vip-cabecera h3 {
+    font-size: clamp(50px, 13vw, 110px);
+    color: #ffdc00;
+    font-weight: 1000;
+    font-style: italic;
+    line-height: 1;
+    margin: 5px 0;
+
+    text-shadow:
+        3px 4px 0 #8e0010,
+        0 7px 15px #0006;
+}
+
+.vip-cabecera p {
+    font-size: clamp(10px, 2vw, 17px);
+    font-weight: 900;
+    font-style: italic;
+    margin: 0;
+}
+
+.vip-numero {
+    font-size: clamp(50px, 13vw, 105px);
+    color: #ffdc00;
+    font-weight: 1000;
+    font-style: italic;
+    text-shadow: 3px 4px 0 #004273;
+}
+
+/* CUERPO DEL TICKET */
+
+.vip-cuerpo {
+    padding: clamp(20px, 5vw, 40px);
+    background: linear-gradient(
+        145deg,
+        #171c25,
+        #080b10
+    );
+}
+
+.vip-cuerpo > span {
+    font-size: 11px;
+    color: #d8b64c;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+#nombreVip {
+    font-size: clamp(24px, 5vw, 38px);
+    color: white;
+    font-weight: 900;
+    font-style: italic;
+    margin: 12px 0 25px;
+    overflow-wrap: anywhere;
+}
+
+.vip-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+    padding: 25px 0;
+    border-top: 1px dashed #a38a43;
+    border-bottom: 1px dashed #a38a43;
+}
+
+.vip-datos small {
+    display: block;
+    color: #d8b64c;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.vip-datos strong {
+    font-size: clamp(12px, 3vw, 18px);
+    color: white;
+}
+
+.vip-barcode {
+    height: 55px;
+    width: 85%;
+    margin: 25px auto 10px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        white 0 2px,
+        transparent 2px 5px,
+        white 5px 9px,
+        transparent 9px 11px,
+        white 11px 12px,
+        transparent 12px 16px
+    );
+}
+
+.vip-serial {
+    color: #d8b64c;
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+#estadoVip {
+    text-align: center;
+    font-size: 11px;
+    color: #ffdc00;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-top: 25px;
+}
+
+.vip-bandera {
+    height: 22px;
+
+    background: conic-gradient(
+        white 25%,
+        black 0 50%,
+        white 0 75%,
+        black 0
+    );
+
+    background-size: 22px 22px;
+}
+
+/* FORMULARIO DEL INVITADO */
+
+.vip-formulario {
+    margin: 35px auto 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.vip-formulario label {
+    color: #ffdc00;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.vip-formulario input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px;
+    background: #101c30;
+    border: 1px solid #8191a8;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    text-align: center;
+}
+
+.vip-formulario input:focus {
+    border-color: #ffdc00;
+    box-shadow: 0 0 15px #ffdc0030;
+}
+
+/* BOTONES */
+
+.vip-generar,
+.vip-descargar {
+    width: 100%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: clamp(15px, 4vw, 22px);
+    font-weight: 900;
+    font-style: italic;
+    transition: transform 0.3s;
+}
+
+.vip-generar {
+    background: linear-gradient(
+        135deg,
+        #ff2030,
+        #a80012
+    );
+    color: #ffdc00;
+    border: 2px solid #ffdc00;
+    box-shadow: 0 5px 0 #68000a;
+}
+
+.vip-descargar {
+    background: linear-gradient(
+        135deg,
+        #009ee3,
+        #004e91
+    );
+    color: white;
+    border: 2px solid #8edcff;
+}
+
+.vip-generar:hover,
+.vip-descargar:hover {
+    transform: translateY(-3px);
+}
+
+.vip-formulario p {
+    color: #aebbd0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ANIMACION DEL PASE */
+
+.vip-ticket.generado {
+    animation: activarVip 0.8s ease;
+    border-color: #ffdc00;
+    box-shadow: 0 0 30px #ffdc0040;
+}
+
+@keyframes activarVip {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* LOGOS DECORATIVOS */
+
+.vip-patrocinadores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.vip-patrocinadores img {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vip-ticket.generado {
+        animation: none;
+    }
+}
+
+/* FIN FASE 11 */
+/* ==================================
+   FASE 13 - FINAL CINEMATOGRAFICO
+================================== */
+
+.final-cinematico {
+    width: min(94%, 1000px);
+    margin: 100px auto 40px;
+    padding: 40px 15px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    background: radial-gradient(
+        ellipse at center,
+        #15243d,
+        #05070c 75%
+    );
+    border: 1px solid #555e70;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #0009;
+}
+
+.final-edicion {
+    color: #d8b64c;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.final-cinematico > h2 {
+    font-size: clamp(38px, 9vw, 85px);
+    font-weight: 1000;
+    font-style: italic;
+    color: #ffdc00;
+    margin: 15px 0;
+    line-height: 1.1;
+
+    text-shadow:
+        0 4px 0 #c00016,
+        0 8px 0 #75000c,
+        0 15px 30px #000;
+}
+
+.final-intro {
+    color: #c5cbd5;
+    font-size: 15px;
+    letter-spacing: 7px;
+    margin-bottom: 35px;
+}
+
+/* MARCO DE CINE */
+
+.cine-marco {
+    background: #000;
+    border: 3px solid #778293;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0 0 25px #008cff25,
+        0 15px 40px #0009;
+}
+
+.cine-superior,
+.cine-inferior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: #0b0f17;
+    color: #d8b64c;
+    font-size: clamp(8px, 2vw, 11px);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cine-superior span:first-child {
+    color: #ff3838;
+}
+
+#videoFinalCars {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: black;
+}
+
+/* FRASE EMOTIVA */
+
+.final-frase {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 23px);
+    font-style: italic;
+    line-height: 1.8;
+    color: #e2e8f0;
+}
+
+/* DESPEDIDA MCQUEEN Y DINOCO */
+
+.final-despedida {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.final-despedida img {
+    width: 22%;
+    max-width: 180px;
+    min-width: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px #0009);
+}
+
+.final-despedida h3 {
+    font-size: clamp(12px, 3vw, 28px);
+    font-style: italic;
+    font-weight: 1000;
+    color: #ffdc00;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.final-despedida strong {
+    display: block;
+    font-size: clamp(20px, 5vw, 48px);
+    text-shadow: 2px 3px 0 #b50016;
+}
+
+.final-kachow {
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    margin: 25px 0;
+}
+
+/* CREDITOS JEONBRIX */
+
+.final-creditos {
+    margin: 40px auto 30px;
+    padding-top: 30px;
+    border-top: 1px solid #596477;
+}
+
+.final-creditos h3 {
+    color: #ffdc00;
+    font-size: clamp(30px, 7vw, 55px);
+    font-style: italic;
+    font-weight: 1000;
+    margin: 0;
+}
+
+.final-creditos p {
+    color: #aebbd0;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.final-creditos small {
+    display: block;
+    margin-top: 35px;
+    color: #aebbd0;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.final-creditos h4 {
+    font-size: 25px;
+    font-style: italic;
+    color: #d8b64c;
+    letter-spacing: 5px;
+    margin: 12px 0 25px;
+}
+
+/* BANDERA DE META */
+
+.final-bandera {
+    height: 25px;
+    background: conic-gradient(
+        white 25%,
+        black 0 50%,
+        white 0 75%,
+        black 0
+    );
+    background-size: 25px 25px;
+}
+
+/* FIN FASE 13 */
+/* ILUMINACION CINEMATOGRAFICA */
+
+.cine-marco {
+    transition:
+        box-shadow 0.8s ease,
+        border-color 0.8s ease;
+}
+
+.cine-marco:hover {
+    border-color: #ffdc00;
+
+    box-shadow:
+        0 0 20px #ffdc0040,
+        0 0 50px #008cff30,
+        0 20px 60px #0009;
+}
+
+.cine-superior span:first-child {
+    animation: luzCinematica 2s infinite;
+}
+
+@keyframes luzCinematica {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cine-superior span:first-child {
+        animation: none;
+    }
+
+}
+/* FASE 12 - BOTON DE DESCARGA VIP */
+
+.vip-descargar[hidden] {
+    display: none !important;
+}
+
+.vip-descargar:not([hidden]) {
+    display: block;
+    margin: 15px auto;
+    box-shadow:
+        0 5px 0 #00325f,
+        0 0 20px #008cff30;
+}
+
+.vip-descargar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.vip-descargar:not(:disabled):hover {
+    box-shadow:
+        0 5px 0 #00325f,
+        0 0 30px #008cff70;
+}
+/* ======================================
+   VIP PASS - CHAMPION GOLD EDITION
+====================================== */
+
+.vip-ticket.champion-pass {
+    position: relative;
+    width: 94%;
+    max-width: 460px;
+    margin: 35px auto;
+    padding: 22px 16px 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        145deg,
+        #30333a,
+        #090a0e 45%,
+        #171a20
+    );
+
+    border: 5px solid #d4af37;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 0 2px #72501c,
+        0 0 30px #d4af3740,
+        0 20px 45px #0009;
+}
+
+/* RANURA DE ACREDITACION */
+
+.champion-ranura {
+    width: 75px;
+    height: 10px;
+    margin: 0 auto 18px;
+    background: #000;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+}
+
+.champion-oficial {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e9cd85;
+    font-weight: 800;
+    margin: 10px 0 20px;
+}
+
+/* PODIO DE CAMPEONES */
+
+.champion-podio {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    height: 170px;
+    margin: 0 -16px;
+    overflow: hidden;
+}
+
+.champion-franja-roja,
+.champion-franja-azul {
+    position: absolute;
+    top: 15px;
+    width: 38%;
+    height: 140px;
+    z-index: -1;
+    border-bottom: 5px solid #d4af37;
+}
+
+.champion-franja-roja {
+    left: -30px;
+    transform: skewX(20deg);
+    background: linear-gradient(
+        145deg, #ff3225, #75000c
+    );
+}
+
+.champion-franja-azul {
+    right: -30px;
+    transform: skewX(-20deg);
+    background: linear-gradient(
+        145deg, #00aaff, #003b72
+    );
+}
+
+/* PERSONAJES */
+
+.champion-pass .champion-mcqueen,
+.champion-pass .champion-mate {
+    position: relative;
+    display: block;
+    width: 34%;
+    height: 125px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+.champion-trofeo {
+    position: relative;
+    width: 30%;
+    z-index: 3;
+}
+
+.champion-pass .champion-trofeo img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+}
+
+.champion-estrellas {
+    display: block;
+    font-size: 20px;
+    color: #f5d477;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+/* TITULO DE CAMPEON */
+
+.champion-titulo {
+    margin: 12px 0 20px;
+}
+
+.champion-titulo p {
+    color: #e9cd85;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    margin: 0;
+}
+
+.champion-pass .champion-titulo h3 {
+    font-size: clamp(30px, 9vw, 54px);
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: -1px;
+    color: #f4d477;
+    line-height: 1.1;
+    margin: 8px 0;
+
+    text-shadow:
+        0 2px 0 #ad7927,
+        0 4px 0 #69430e,
+        0 6px 10px #000;
+}
+
+.champion-titulo h4 {
+    font-size: 13px;
+    color: white;
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+/* FRANJA DORADA */
+
+.champion-winner {
+    padding: 10px 5px;
+    margin-bottom: 18px;
+    background: linear-gradient(
+        110deg,
+        #9c691e,
+        #ffe8a0,
+        #c89b43,
+        #fff0ba,
+        #9c691e
+    );
+
+    color: #211607;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    border-radius: 4px;
+}
+
+/* PANEL DE FIBRA DE CARBONO */
+
+.champion-informacion {
+    text-align: left;
+    padding: 18px;
+    border: 1px solid #91713a;
+    border-radius: 8px;
+
+    background-color: #15171c;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            #ffffff05 0px,
+            #ffffff05 3px,
+            #00000015 3px,
+            #00000015 6px
+        );
+}
+
+.champion-etiqueta {
+    color: #e9cd85;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.champion-pass #nombreVip {
+    color: white;
+    font-size: clamp(22px, 6vw, 32px);
+    font-weight: 900;
+    font-style: italic;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+}
+
+.champion-separador {
+    border-bottom: 1px dashed #91713a;
+    margin: 15px 0;
+}
+
+.champion-datos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.champion-fecha small {
+    display: block;
+    color: #d8b66b;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.champion-fecha strong {
+    font-size: 16px;
+    color: white;
+}
+
+.champion-fecha p {
+    font-size: 11px;
+    color: #d6d9df;
+    margin: 6px 0;
+}
+
+.champion-numero {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.champion-numero strong {
+    display: block;
+    font-size: clamp(48px, 14vw, 76px);
+    font-weight: 1000;
+    font-style: italic;
+    color: #f4d477;
+    line-height: 1;
+
+    text-shadow:
+        0 3px 0 #8e601c,
+        0 5px 10px #000;
+}
+
+.champion-numero span {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #e9cd85;
+}
+
+/* ACREDITACION P1 */
+
+.champion-acceso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    margin: 18px 0;
+
+    background: linear-gradient(
+        110deg,
+        #9c691e,
+        #ffe8a0,
+        #d1a64e,
+        #ffe8a0,
+        #9c691e
+    );
+
+    border: 1px solid #ffe6a0;
+    border-radius: 5px;
+    color: #211607;
+}
+
+.champion-acceso strong {
+    font-size: 32px;
+    font-weight: 1000;
+    font-style: italic;
+}
+
+.champion-acceso small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.champion-acceso span {
+    display: block;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* CODIGO DE BARRAS DECORATIVO */
+
+.champion-barcode {
+    width: 78%;
+    height: 38px;
+    margin: 25px auto 10px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #e7d7ae 0px 2px,
+        transparent 2px 4px,
+        #e7d7ae 4px 8px,
+        transparent 8px 11px,
+        #e7d7ae 11px 12px,
+        transparent 12px 16px
+    );
+}
+
+.champion-serial {
+    font-size: 9px;
+    color: #e9cd85;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+.champion-pass #estadoVip {
+    color: #f4d477;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+/* PATROCINADORES DE CARS */
+
+.champion-marcas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    border-top: 1px solid #594a2c;
+    padding: 18px 0;
+}
+
+.champion-pass .champion-marcas img {
+    display: block;
+    width: 22%;
+    max-width: 75px;
+    height: 45px;
+    object-fit: contain;
+}
+
+/* FIRMA PREMIUM */
+
+.champion-firma {
+    color: #d8b66b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 2;
+    margin: 10px 0 20px;
+}
+
+/* BANDERA DE META DORADA */
+
+.champion-bandera {
+    height: 16px;
+    margin: 0 -16px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px 12px,
+        #101217 12px 24px
+    );
+}
+
+/* FIN CHAMPION GOLD EDITION */
+/* ==================================
+   CHAMPION PASS - CERTIFICADO COMPACTO
+================================== */
+
+.vip-ticket.champion-pass {
+    width: 94%;
+    max-width: 680px;
+    padding: 14px 20px 0;
+    margin: 25px auto;
+    border-radius: 15px;
+    border-width: 4px;
+}
+
+.champion-ranura {
+    display: none;
+}
+
+.champion-oficial {
+    font-size: 10px;
+    margin: 5px 0 10px;
+}
+
+.champion-podio {
+    height: 120px;
+    margin: 0 -20px;
+}
+
+.champion-franja-roja,
+.champion-franja-azul {
+    top: 5px;
+    height: 105px;
+    width: 40%;
+}
+
+.champion-pass .champion-mcqueen,
+.champion-pass .champion-mate {
+    width: 35%;
+    height: 105px;
+}
+
+.champion-trofeo {
+    width: 23%;
+}
+
+.champion-pass .champion-trofeo img {
+    height: 85px;
+}
+
+.champion-estrellas {
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.champion-titulo {
+    margin: 5px 0 10px;
+}
+
+.champion-titulo p {
+    font-size: 10px;
+}
+
+.champion-pass .champion-titulo h3 {
+    font-size: clamp(28px, 7vw, 46px);
+    margin: 4px 0;
+}
+
+.champion-titulo h4 {
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.champion-winner {
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+.champion-informacion {
+    padding: 10px 15px;
+}
+
+.champion-pass #nombreVip {
+    font-size: clamp(20px, 5vw, 28px);
+    margin: 5px 0;
+}
+
+.champion-separador {
+    margin: 6px 0;
+}
+
+.champion-fecha small,
+.champion-fecha p {
+    margin: 3px 0;
+}
+
+.champion-numero strong {
+    font-size: 52px;
+}
+
+.champion-acceso {
+    margin: 10px 0;
+    padding: 5px 12px;
+}
+
+.champion-acceso strong {
+    font-size: 25px;
+}
+
+.champion-barcode {
+    width: 45%;
+    height: 22px;
+    margin: 12px auto 5px;
+}
+
+.champion-serial {
+    margin: 5px 0;
+    font-size: 8px;
+}
+
+.champion-pass #estadoVip {
+    margin: 6px 0;
+    font-size: 9px;
+}
+
+.champion-marcas {
+    padding: 6px 0;
+    gap: 18px;
+}
+
+.champion-pass .champion-marcas img {
+    height: 28px;
+    max-width: 55px;
+}
+
+.champion-firma {
+    margin: 4px 0 8px;
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.champion-bandera {
+    height: 12px;
+    margin: 0 -20px;
+
+    background:
+        conic-gradient(
+            #d4af37 25%,
+            #101217 0 50%,
+            #d4af37 0 75%,
+            #101217 0
+        );
+
+    background-size: 12px 12px;
+}
+
+/* FIN CERTIFICADO COMPACTO */
